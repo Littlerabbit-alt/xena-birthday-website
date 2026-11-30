@@ -70,10 +70,12 @@ function playAudio(id) {
 // Start the opening narration only after the visitor taps the summons prompt.
 // This respects mobile browser autoplay restrictions.
 const beginSummonsButton = document.getElementById("begin-summons");
+const summonsAudioControls = document.getElementById("summons-audio-controls");
 if (beginSummonsButton) {
   beginSummonsButton.addEventListener("click", () => {
     playAudio("summons-audio");
     beginSummonsButton.textContent = "Replay the summons";
+    if (summonsAudioControls) summonsAudioControls.classList.remove("hidden");
   });
 }
 
