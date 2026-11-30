@@ -28,19 +28,12 @@
         </div>
         <div class="shadow-figure" aria-hidden="true"></div>
         <div class="summons-copy">
-          <p class="eyebrow">A summons has arrived</p>
-          <p class="narration-text">Well, well…<br><br>
-            Look who's another year older.<br><br>
-            Happy birthday, Xena.<br><br>
-            I suppose a Queen deserves more than an ordinary birthday greeting.<br><br>
-            So, I've prepared something rather special for you.
-          </p>
-          <div class="audio-controls">
-            <button class="small-button" data-audio="summons-audio">Replay voice</button>
+          <button class="summons-trigger" id="begin-summons" type="button">Tap to hear the summons</button>
+          <div class="summons-audio-controls hidden" id="summons-audio-controls">
+            <button class="small-button" data-audio="summons-audio" type="button">Replay summons</button>
             <button class="small-button mute-toggle" type="button">Mute audio</button>
           </div>
           <audio id="summons-audio" preload="none" src="assets/audio/summons.mp3"></audio>
-          <a class="scroll-cue" href="#consent-section" aria-label="Scroll to the next section">Scroll to discover <span>⌄</span></a>
         </div>
       </div>
 
@@ -66,10 +59,10 @@
     <section id="stage-archives" class="stage">
       <div id="library-intro" class="library-intro">
         <p class="intro-line">Afraid already, Xenochka?</p>
-        <p class="intro-line second">Well, that's too bad.</p>
+        <p class="intro-line second">Well, that's too bad</p>
         <p class="laughter" aria-hidden="true">Ha… ha… ha…</p>
         <audio id="laugh-audio" preload="none" src="assets/audio/female-laugh.mp3"></audio>
-        <p class="intro-voice">Don't worry Witchling. Bryaxis sleeps. How about we take a look at the secrets he keep.</p>
+        <p class="intro-voice">Don't worry witchling. Bryaxis sleeps. How about we take a look at the secrets he keeps.</p>
         <button class="primary-button" id="enter-library">Enter the archives</button>
       </div>
 
