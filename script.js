@@ -67,9 +67,17 @@ function playAudio(id) {
   }
 }
 
-// Try the opening narration when the page loads. If the browser blocks it,
-// the visitor can use the visible Replay voice button.
-window.addEventListener("load", () => playAudio("summons-audio"), { once: true });
+// Start the opening narration only after the visitor taps the summons prompt.
+// This respects mobile browser autoplay restrictions.
+const beginSummonsButton = document.getElementById("begin-summons");
+const summonsAudioControls = document.getElementById("summons-audio-controls");
+if (beginSummonsButton) {
+  beginSummonsButton.addEventListener("click", () => {
+    playAudio("summons-audio");
+    beginSummonsButton.textContent = "Replay the summons";
+    if (summonsAudioControls) summonsAudioControls.classList.remove("hidden");
+  });
+}
 
 // Play the warning when its section enters view.
 const consentSection = document.getElementById("consent-section");
