@@ -145,51 +145,179 @@ main { position: relative; z-index: 1; }
 }
 
 
-/* STAGE I — minimal cinematic summons opening */
+
+/* STAGE I — CSS-built golden neon mask beneath the rose */
 #stage-summons .summons-scene {
-  min-height: 100svh; min-height: 100dvh; display: block; padding: 0;
-  background: radial-gradient(ellipse at 50% 42%, #35101d 0%, #160b11 42%, #080609 78%);
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: block;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, #35101d 0%, #160b11 42%, #080609 78%);
 }
-#stage-summons .rose-wrap { top: 5%; width: 150px; height: 150px; }
+#stage-summons .rose-wrap { top: 3%; width: 150px; height: 150px; }
 #stage-summons .rose { font-size: 6.2rem; }
+
 #stage-summons .mask-art {
-  position: absolute; top: 22%; left: 50%;
-  width: min(82vw, 440px); height: min(54vh, 560px);
-  transform: translateX(-50%); object-fit: cover; object-position: center;
-  border: 0; border-radius: 48%;
-  filter: drop-shadow(0 0 28px #d89a26aa);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, #000b 72%, transparent 100%);
-  mask-image: radial-gradient(ellipse at center, #000 55%, #000b 72%, transparent 100%);
-  animation: mask-emerge 2.4s ease both;
+  position: absolute;
+  z-index: 2;
+  top: 21%;
+  left: 50%;
+  width: min(76vw, 370px);
+  height: min(59vh, 500px);
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  opacity: 1;
+  filter: drop-shadow(0 0 24px #d99a2a66);
+  animation: mask-arrive 2.4s ease-out both, mask-float 6s 2.4s ease-in-out infinite;
 }
-@keyframes mask-emerge {
-  from { opacity: 0; transform: translateX(-50%) translateY(18px) scale(.94); }
-  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+.mask-face {
+  position: relative;
+  width: 86%;
+  height: 94%;
+  overflow: hidden;
+  border: 2px solid #a87928;
+  border-radius: 48% 48% 43% 43% / 35% 35% 62% 62%;
+  background:
+    radial-gradient(ellipse at 50% 28%, #34302b 0%, #171516 38%, #050506 76%),
+    linear-gradient(135deg, #292326, #050506 60%);
+  box-shadow:
+    inset 0 0 24px #000,
+    inset 0 0 45px #a06b1b22,
+    0 0 12px #f2b93688,
+    0 0 38px #d9911c44;
+  clip-path: polygon(3% 0, 97% 0, 100% 44%, 88% 83%, 50% 100%, 12% 83%, 0 44%);
 }
+.mask-face::before {
+  content: "";
+  position: absolute;
+  inset: 4% 7%;
+  border: 1px solid #c18a2b66;
+  border-radius: 48% 48% 43% 43% / 35% 35% 62% 62%;
+  opacity: .7;
+}
+.mask-centre-line {
+  position: absolute;
+  z-index: 3;
+  top: 1%;
+  bottom: 3%;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(transparent, #ffcf4d 12%, #ffe58b 50%, #ffbd35 88%, transparent);
+  box-shadow: 0 0 7px #ffbf32, 0 0 18px #ffb51e, 0 0 30px #e89a16;
+}
+.mask-eye {
+  position: absolute;
+  top: 28%;
+  width: 34%;
+  height: 21%;
+  border-radius: 48%;
+  background: radial-gradient(ellipse, #080707 58%, #19130c 72%, transparent 74%);
+  box-shadow: inset 0 0 15px #000, 0 0 8px #e7a31d33;
+}
+.mask-eye-left { left: 8%; }
+.mask-eye-right { right: 8%; }
+.mask-eye i, .mask-eye b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 105%;
+  height: 5px;
+  border-radius: 8px;
+  background: #ffca43;
+  box-shadow: 0 0 5px #fff0a0, 0 0 12px #ffc02e, 0 0 24px #e99b17;
+}
+.mask-eye i { transform: translate(-50%, -50%) rotate(43deg); }
+.mask-eye b { transform: translate(-50%, -50%) rotate(-43deg); }
+.mask-nose {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 15%;
+  height: 23%;
+  transform: translateX(-50%);
+  border-left: 2px solid #d99b27;
+  border-right: 2px solid #d99b27;
+  border-bottom: 2px solid #f3bd43;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 0 5px #f3b52e);
+}
+.mask-mouth {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  top: 68%;
+  height: 15%;
+  border-top: 3px solid #ffca48;
+  border-radius: 0 0 50% 50%;
+  box-shadow: 0 -3px 10px #ffbd35, 0 -7px 22px #e99b17;
+}
+.mask-mouth i {
+  position: relative;
+  display: inline-block;
+  top: -4px;
+  width: 2px;
+  height: 22px;
+  margin: 0 6%;
+  background: #ffd15b;
+  box-shadow: 0 0 7px #ffbd35;
+  transform: rotate(10deg);
+}
+.mask-mouth i:nth-child(even) { transform: rotate(-10deg); height: 17px; }
 #stage-summons .smoke {
-  width: 85vw; height: 38vh;
-  background: radial-gradient(ellipse, #9b53631c 0%, #7d34401a 38%, transparent 72%); filter: blur(28px);
+  z-index: 1;
+  width: 85vw;
+  height: 38vh;
+  background: radial-gradient(ellipse, #9b53631c 0%, #7d34401a 38%, transparent 72%);
+  filter: blur(28px);
 }
 #stage-summons .smoke-one { top: 37%; left: -28%; }
 #stage-summons .smoke-two { top: 49%; right: -30%; }
 #stage-summons .summons-copy {
-  position: absolute; z-index: 4; left: 0; right: 0; bottom: max(9%, 54px);
-  max-width: none; margin: 0; padding: 1rem 1.25rem; text-align: center;
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: max(9%, 54px);
+  max-width: none;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  text-align: center;
 }
 .summons-trigger {
-  border: 1px solid #c6a45c; border-radius: 2px; color: #f0dfbd;
-  background: linear-gradient(135deg, #571629e8, #1a0b13ee); padding: .95rem 1.55rem;
-  min-width: min(82vw, 310px); text-transform: uppercase; letter-spacing: .16em;
-  font-family: var(--serif); font-size: .9rem;
+  border: 1px solid #c6a45c;
+  border-radius: 2px;
+  color: #f0dfbd;
+  background: linear-gradient(135deg, #571629e8, #1a0b13ee);
+  padding: .95rem 1.55rem;
+  min-width: min(82vw, 310px);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-family: var(--serif);
+  font-size: .9rem;
   box-shadow: 0 0 24px #9e263e38, inset 0 0 18px #d0ad6610;
   animation: summons-prompt-glow 2.8s ease-in-out infinite;
 }
 .summons-trigger:focus-visible { outline: 2px solid #ead8a5; outline-offset: 5px; }
-@keyframes summons-prompt-glow { 50% { box-shadow: 0 0 34px #b52b4b66, inset 0 0 20px #d0ad6620; } }
-.summons-audio-controls { display: flex; justify-content: center; gap: .65rem; flex-wrap: wrap; margin-top: 1rem; }
+@keyframes summons-prompt-glow {
+  50% { box-shadow: 0 0 34px #b52b4b66, inset 0 0 20px #d0ad6620; }
+}
+@keyframes mask-arrive {
+  from { opacity: 0; transform: translate(-50%, 22px) scale(.92); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes mask-float {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -9px); }
+}
 #stage-summons .petal { z-index: 3; }
 @media (max-width: 600px) {
-  #stage-summons .rose-wrap { top: 4%; transform: translateX(-50%) scale(.82); }
-  #stage-summons .mask-art { top: 23%; width: 92vw; height: 49vh; }
+  #stage-summons .rose-wrap { top: 2%; transform: translateX(-50%) scale(.82); }
+  #stage-summons .mask-art { top: 22%; width: 84vw; height: 54vh; }
   #stage-summons .summons-copy { bottom: max(8%, 42px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage-summons .mask-art { animation: none; opacity: 1; transform: translateX(-50%); }
 }
