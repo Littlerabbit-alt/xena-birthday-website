@@ -59,10 +59,31 @@ function playAudio(id) {
   const audio = document.getElementById(id);
   if (!audio) return;
   audio.currentTime = 0;
-  audio.play().catch(() => {
-    // Browsers may block playback until the visitor interacts with the page.
-    // The visible text remains available, so navigation never depends on audio.
-  });
+  const playback = audio.play();
+  if (playback && typeof playback.catch === "function") {
+    playback.catch(() => {
+      // Mobile browsers may block automatic playback. The replay controls remain available.
+    });
+  }
+}
+
+// Try the opening narration when the page loads. If the browser blocks it,
+// the visitor can use the visible Replay voice button.
+window.addEventListener("load", () => playAudio("summons-audio"), { once: true });
+
+// Play the warning when its section enters view.
+const consentSection = document.getElementById("consent-section");
+if (consentSection && "IntersectionObserver" in window) {
+  let warningPlayed = false;
+  const warningObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !warningPlayed) {
+        warningPlayed = true;
+        playAudio("warning-audio");
+      }
+    });
+  }, { threshold: 0.35 });
+  warningObserver.observe(consentSection);
 }
 
 $$("[data-audio]").forEach(button => {
@@ -85,6 +106,7 @@ $("#consent-button").addEventListener("click", () => {
   $("#library-intro").classList.remove("hidden");
   $("#library-room").classList.add("hidden");
   $("#interruption").classList.add("hidden");
+  playAudio("laugh-audio");
 });
 
 $("#light-button").addEventListener("click", () => {
@@ -93,6 +115,8 @@ $("#light-button").addEventListener("click", () => {
 
 $("#enter-library").addEventListener("click", () => {
   $("#library-intro").classList.add("hidden");
+  const laughAudio = document.getElementById("laugh-audio");
+  if (laughAudio) laughAudio.pause();
   $("#library-room").classList.remove("hidden");
   $("#interruption").classList.remove("hidden");
 });
