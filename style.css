@@ -143,3 +143,59 @@ main { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* STAGE I — minimal cinematic summons opening */
+#stage-summons .summons-scene {
+  min-height: 100svh; min-height: 100dvh; display: block; padding: 0;
+  background: radial-gradient(ellipse at 50% 42%, #35101d 0%, #160b11 42%, #080609 78%);
+}
+#stage-summons .rose-wrap { top: 5%; width: 150px; height: 150px; }
+#stage-summons .rose { font-size: 6.2rem; }
+#stage-summons .shadow-figure {
+  top: 25%; left: 50%; width: min(76vw, 390px); height: min(58vh, 470px);
+  transform: translateX(-50%); opacity: .78; filter: blur(2px);
+  background: radial-gradient(ellipse at 50% 25%, #070508 0 13%, transparent 13.8%),
+    radial-gradient(ellipse at 50% 38%, #080609 0 19%, transparent 20%),
+    radial-gradient(ellipse at 50% 88%, #050407 0 48%, transparent 49%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 54%, #000 28%, #0009 54%, transparent 76%);
+  mask-image: radial-gradient(ellipse at 50% 54%, #000 28%, #0009 54%, transparent 76%);
+}
+#stage-summons .shadow-figure::before {
+  content: ""; position: absolute; left: 50%; top: 13%; width: 31%; height: 29%;
+  transform: translateX(-50%); border-radius: 48% 48% 44% 44%;
+  background: radial-gradient(ellipse at 58% 48%, #100b10 0 38%, #050407 70%);
+  box-shadow: 0 0 45px 22px #160b14a8;
+}
+#stage-summons .shadow-figure::after {
+  content: ""; position: absolute; left: 50%; top: 36%; width: 76%; height: 54%;
+  transform: translateX(-50%); border-radius: 48% 48% 12% 12%;
+  background: linear-gradient(180deg, #080609 0%, #050407 72%, transparent 100%); filter: blur(8px);
+}
+#stage-summons .smoke {
+  width: 85vw; height: 38vh;
+  background: radial-gradient(ellipse, #9b53631c 0%, #7d34401a 38%, transparent 72%); filter: blur(28px);
+}
+#stage-summons .smoke-one { top: 37%; left: -28%; }
+#stage-summons .smoke-two { top: 49%; right: -30%; }
+#stage-summons .summons-copy {
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: max(9%, 54px);
+  max-width: none; margin: 0; padding: 1rem 1.25rem; text-align: center;
+}
+.summons-trigger {
+  border: 1px solid #c6a45c; border-radius: 2px; color: #f0dfbd;
+  background: linear-gradient(135deg, #571629e8, #1a0b13ee); padding: .95rem 1.55rem;
+  min-width: min(82vw, 310px); text-transform: uppercase; letter-spacing: .16em;
+  font-family: var(--serif); font-size: .9rem;
+  box-shadow: 0 0 24px #9e263e38, inset 0 0 18px #d0ad6610;
+  animation: summons-prompt-glow 2.8s ease-in-out infinite;
+}
+.summons-trigger:focus-visible { outline: 2px solid #ead8a5; outline-offset: 5px; }
+@keyframes summons-prompt-glow { 50% { box-shadow: 0 0 34px #b52b4b66, inset 0 0 20px #d0ad6620; } }
+.summons-audio-controls { display: flex; justify-content: center; gap: .65rem; flex-wrap: wrap; margin-top: 1rem; }
+#stage-summons .petal { z-index: 3; }
+@media (max-width: 600px) {
+  #stage-summons .rose-wrap { top: 4%; transform: translateX(-50%) scale(.82); }
+  #stage-summons .shadow-figure { top: 25%; height: 52vh; width: 88vw; }
+  #stage-summons .summons-copy { bottom: max(8%, 42px); }
+}
