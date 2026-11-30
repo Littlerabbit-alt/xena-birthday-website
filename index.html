@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10090d">
+  <title>The Queen's Private Archives | Xena's 27th Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <main>
+    <!-- STAGE I: THE SUMMONS -->
+    <section id="stage-summons" class="stage active">
+      <div class="summons-scene">
+        <div class="smoke smoke-one"></div>
+        <div class="smoke smoke-two"></div>
+        <div class="rose-wrap" aria-hidden="true">
+          <div class="rose-glow"></div>
+          <div class="rose">🌹</div>
+          <span class="petal petal-one">✦</span>
+          <span class="petal petal-two">✧</span>
+          <span class="petal petal-three">✦</span>
+        </div>
+        <div class="shadow-figure" aria-hidden="true"></div>
+        <div class="summons-copy">
+          <p class="eyebrow">A summons has arrived</p>
+          <p class="narration-text">Well, well…<br><br>
+            Look who's another year older.<br><br>
+            Happy birthday, Xena.<br><br>
+            I suppose a Queen deserves more than an ordinary birthday greeting.<br><br>
+            So, I've prepared something rather special for you.
+          </p>
+          <div class="audio-controls">
+            <button class="small-button" data-audio="summons-audio">Replay voice</button>
+            <button class="small-button mute-toggle" type="button">Mute audio</button>
+          </div>
+          <audio id="summons-audio" preload="none" src="assets/audio/summons.mp3"></audio>
+          <a class="scroll-cue" href="#consent-section" aria-label="Scroll to the next section">Scroll to discover <span>⌄</span></a>
+        </div>
+      </div>
+
+      <section id="consent-section" class="consent-section">
+        <div class="section-divider"></div>
+        <p class="eyebrow">A word of caution</p>
+        <h1>Enter at your own risk.</h1>
+        <p class="warning-line">You can turn back, sweetheart. I won't stop you.</p>
+        <div class="audio-controls">
+          <button class="small-button" data-audio="warning-audio">Replay warning</button>
+          <button class="small-button mute-toggle" type="button">Mute audio</button>
+        </div>
+        <audio id="warning-audio" preload="none" src="assets/audio/warning.mp3"></audio>
+        <div class="choice-buttons">
+          <button class="primary-button" id="consent-button">I give my consent</button>
+          <button class="quiet-button" id="light-button">I shall remain in the light</button>
+        </div>
+        <p id="light-response" class="light-response" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <!-- STAGE II: THE PRIVATE ARCHIVES -->
+    <section id="stage-archives" class="stage">
+      <div id="library-intro" class="library-intro">
+        <p class="intro-line">Afraid already, Xenochka?</p>
+        <p class="intro-line second">Well, that's too bad</p>
+        <p class="laughter" aria-hidden="true">Ha… ha… ha…</p>
+        <p class="intro-voice">Don't worry witchling. Bryaxis sleeps. How about we take a look at the secrets he keeps.</p>
+        <button class="primary-button" id="enter-library">Enter the archives</button>
+      </div>
+
+      <div id="library-room" class="library-room hidden">
+        <header class="library-header">
+          <p class="eyebrow">A collection of shared history</p>
+          <h1>The Queen's Private Archives</h1>
+          <p class="library-subtitle">Some stories are written in ink. Others are written in years.</p>
+        </header>
+
+        <section class="volume">
+          <h2><span>Volume I</span> <small>2015 — 2025</small></h2>
+          <div class="book-grid" id="memory-books"></div>
+        </section>
+
+        <section class="volume volume-two">
+          <h2><span>Volume II</span> <small>2026</small></h2>
+          <div class="book-grid final-book-grid" id="final-book"></div>
+        </section>
+        <p class="library-footnote">Open the books in any order. The archives belong to you.</p>
+      </div>
+
+      <div id="book-overlay" class="book-overlay hidden" aria-modal="true" role="dialog" aria-labelledby="open-book-title">
+        <div class="open-book">
+          <button class="close-book" id="close-book" aria-label="Close book">×</button>
+          <div class="book-page">
+            <p class="page-year" id="open-book-year"></p>
+            <h2 id="open-book-title"></h2>
+            <div class="page-ornament">❦</div>
+            <p id="open-book-memory" class="memory-text"></p>
+            <p id="final-book-inscription" class="final-inscription hidden">To Be Continued…</p>
+            <div class="page-number" id="page-number"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="interruption" id="interruption">
+        <div class="interruption-inner">
+          <p>Where do you think you're going?</p>
+          <p>We're not done yet.</p>
+          <p class="nikola-line">Nikola would be disappointed.</p>
+          <button class="primary-button" id="continue-button">Continue</button>
+          <span class="press-note">Press to proceed</span>
+        </div>
+      </section>
+    </section>
+
+    <!-- STAGE III: THE FINAL GREETING -->
+    <section id="stage-greeting" class="stage">
+      <div class="greeting-card">
+        <p class="eyebrow">A birthday wish, written for you</p>
+        <p class="script-heading">To Xena,</p>
+        <p class="greeting-paragraph">I hope this new chapter of your life brings you every happiness your heart can hold. May you continue to grow, achieve everything you dream of, discover beautiful places, experience wonderful things and never settle for anything less than you deserve.</p>
+        <p class="greeting-paragraph">May you always have reasons to laugh, people who love you wholeheartedly, and the courage to remain unapologetically yourself.</p>
+        <div class="gold-rule"></div>
+        <h1 class="heres-to">Here's to 27</h1>
+
+        <div class="cake-scene" id="cake-scene" aria-label="A birthday cake with 27 candles">
+          <div class="cake-glow"></div>
+          <div class="cake">
+            <div class="candles" id="candles" aria-hidden="true"></div>
+            <div class="cake-top"></div>
+            <div class="cake-body"><span class="cake-trim"></span></div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+        <div class="celebration-actions">
+          <button class="primary-button" id="replay-celebration">Replay celebration</button>
+        </div>
+        <p class="final-words">HERE'S TO 27</p>
+      </div>
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
