@@ -152,25 +152,19 @@ main { position: relative; z-index: 1; }
 }
 #stage-summons .rose-wrap { top: 5%; width: 150px; height: 150px; }
 #stage-summons .rose { font-size: 6.2rem; }
-#stage-summons .shadow-figure {
-  top: 25%; left: 50%; width: min(76vw, 390px); height: min(58vh, 470px);
-  transform: translateX(-50%); opacity: .78; filter: blur(2px);
-  background: radial-gradient(ellipse at 50% 25%, #070508 0 13%, transparent 13.8%),
-    radial-gradient(ellipse at 50% 38%, #080609 0 19%, transparent 20%),
-    radial-gradient(ellipse at 50% 88%, #050407 0 48%, transparent 49%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 54%, #000 28%, #0009 54%, transparent 76%);
-  mask-image: radial-gradient(ellipse at 50% 54%, #000 28%, #0009 54%, transparent 76%);
+#stage-summons .mask-art {
+  position: absolute; top: 22%; left: 50%;
+  width: min(82vw, 440px); height: min(54vh, 560px);
+  transform: translateX(-50%); object-fit: cover; object-position: center;
+  border: 0; border-radius: 48%;
+  filter: drop-shadow(0 0 28px #d89a26aa);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, #000b 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, #000b 72%, transparent 100%);
+  animation: mask-emerge 2.4s ease both;
 }
-#stage-summons .shadow-figure::before {
-  content: ""; position: absolute; left: 50%; top: 13%; width: 31%; height: 29%;
-  transform: translateX(-50%); border-radius: 48% 48% 44% 44%;
-  background: radial-gradient(ellipse at 58% 48%, #100b10 0 38%, #050407 70%);
-  box-shadow: 0 0 45px 22px #160b14a8;
-}
-#stage-summons .shadow-figure::after {
-  content: ""; position: absolute; left: 50%; top: 36%; width: 76%; height: 54%;
-  transform: translateX(-50%); border-radius: 48% 48% 12% 12%;
-  background: linear-gradient(180deg, #080609 0%, #050407 72%, transparent 100%); filter: blur(8px);
+@keyframes mask-emerge {
+  from { opacity: 0; transform: translateX(-50%) translateY(18px) scale(.94); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 }
 #stage-summons .smoke {
   width: 85vw; height: 38vh;
@@ -196,6 +190,6 @@ main { position: relative; z-index: 1; }
 #stage-summons .petal { z-index: 3; }
 @media (max-width: 600px) {
   #stage-summons .rose-wrap { top: 4%; transform: translateX(-50%) scale(.82); }
-  #stage-summons .shadow-figure { top: 25%; height: 52vh; width: 88vw; }
+  #stage-summons .mask-art { top: 23%; width: 92vw; height: 49vh; }
   #stage-summons .summons-copy { bottom: max(8%, 42px); }
 }
