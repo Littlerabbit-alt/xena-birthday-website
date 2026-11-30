@@ -26,19 +26,13 @@
           <span class="petal petal-two">✧</span>
           <span class="petal petal-three">✦</span>
         </div>
-        <div class="mask-art" role="img" aria-label="A floating black theatrical mask with glowing golden-yellow X eyes and a stitched grin">
-          <div class="mask-face">
-            <span class="mask-centre-line"></span>
-            <span class="mask-eye mask-eye-left"><i></i><b></b></span>
-            <span class="mask-eye mask-eye-right"><i></i><b></b></span>
-            <span class="mask-nose"></span>
-            <span class="mask-mouth">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </span>
-          </div>
-        </div>
+        <div class="shadow-figure" aria-hidden="true"></div>
         <div class="summons-copy">
           <button class="summons-trigger" id="begin-summons" type="button">Tap to hear the summons</button>
+          <div class="summons-audio-controls hidden" id="summons-audio-controls">
+            <button class="small-button" data-audio="summons-audio" type="button">Replay summons</button>
+            <button class="small-button mute-toggle" type="button">Mute audio</button>
+          </div>
           <audio id="summons-audio" preload="none" src="assets/audio/summons.mp3"></audio>
         </div>
       </div>
